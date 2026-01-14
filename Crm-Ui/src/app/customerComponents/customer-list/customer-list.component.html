@@ -1,0 +1,148 @@
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="top">
+      <div class="logo">Nexus CRM</div>
+
+      <nav>
+        <a class="active"><span class="nav-icon">👥</span>Customers</a>
+        <a><span class="nav-icon">⏱</span>Activity</a>
+        <a><span class="nav-icon">🏢</span>Companies</a>
+        <a><span class="nav-icon">🔀</span>Pipelines</a>
+      </nav>
+    </div>
+
+    <div class="user">
+      <div class="avatar small">JD</div>
+      <div>
+        <div class="name">John Doe</div>
+        <div class="sub">Admin</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="content">
+
+    <!-- HEADER -->
+    <div class="header">
+      <div>
+        <h2>Customers</h2>
+        <p class="subtitle">Manage your relationships and sales pipeline</p>
+      </div>
+
+      <button class="btn-primary" routerLink="/customers/add">
+        + Add Customer
+      </button>
+    </div>
+
+    <!-- TOOLBAR -->
+    <div class="toolbar">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Search by name, company or email..." />
+      </div>
+
+      <div class="view-toggle">
+        <button class="view-btn" [class.active]="view === 'list'" (click)="view = 'list'">
+          List
+        </button>
+        <button class="view-btn" [class.active]="view === 'grid'" (click)="view = 'grid'">
+          Grid
+        </button>
+      </div>
+    </div>
+
+    <!-- LIST VIEW -->
+    <div class="card" *ngIf="view === 'list'">
+      <table class="crm-table">
+        <thead>
+          <tr>
+            <th>Customer</th>
+            <th>Company</th>
+            <th>Status</th>
+            <th>Contact</th>
+            <th></th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let c of customers">
+            <td class="customer-cell">
+              <div class="avatar">{{ c.name.charAt(0) }}</div>
+              <div>
+                <div class="name">{{ c.name }}</div>
+                <div class="sub">{{ c.email }}</div>
+              </div>
+            </td>
+
+            <td>{{ c.company }}</td>
+
+            <td>
+              <span class="badge"
+                [ngClass]="{
+                  active: c.status === 'Active',
+                  lead: c.status === 'Lead',
+                  inactive: c.status === 'Inactive'
+                }">
+                {{ c.status }}
+              </span>
+            </td>
+
+            <td class="phone-cell">
+              <span class="phone-icon">📞</span>{{ c.phone }}
+            </td>
+
+            <td class="actions">
+              <button class="icon" (click)="editCustomer(c.id!)">✏️</button>
+              <button class="icon danger" (click)="deleteCustomer(c.id!)">🗑️</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- GRID VIEW -->
+    <div class="grid" *ngIf="view === 'grid'">
+      <div class="grid-card" *ngFor="let c of customers">
+
+        <div class="grid-top">
+          <div class="avatar large">
+            {{ c.name.charAt(0) }}
+          </div>
+          <button class="more-btn">⋮</button>
+        </div>
+
+        <div class="grid-name">{{ c.name }}</div>
+        <div class="grid-company">{{ c.company }}</div>
+
+        <div class="grid-status">
+          <span class="badge"
+            [ngClass]="{
+              active: c.status === 'Active',
+              lead: c.status === 'Lead',
+              inactive: c.status === 'Inactive'
+            }">
+            {{ c.status }}
+          </span>
+        </div>
+
+        <hr />
+
+        <div class="grid-contact">
+          <div class="contact-row">
+            <span class="contact-icon">✉</span>
+            {{ c.email }}
+          </div>
+          <div class="contact-row">
+            <span class="contact-icon">📞</span>
+            {{ c.phone }}
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+</div>

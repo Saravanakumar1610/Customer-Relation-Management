@@ -1,0 +1,303 @@
+* {
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont;
+}
+
+/* LAYOUT */
+.layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 240px;
+  background: #ffffff;
+  border-right: 1px solid #e5e7eb;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar .top {
+  flex-grow: 1;
+}
+
+.logo {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.nav-icon {
+  margin-right: 10px;
+  color: #6b7280;
+}
+
+.sidebar nav a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: #374151;
+  margin-bottom: 6px;
+  cursor: pointer;
+}
+
+.sidebar nav a.active,
+.sidebar nav a:hover {
+  background: #eef2ff;
+  color: #4f46e5;
+}
+
+.user {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* MAIN */
+.content {
+  flex: 1;
+  padding: 24px 32px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.subtitle {
+  color: #6b7280;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.btn-primary {
+  background: #4f46e5;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+/* TOOLBAR */
+.toolbar {
+  margin: 24px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.search-box {
+  position: relative;
+}
+
+.search-box input {
+  width: 360px;
+  padding: 10px 14px 10px 40px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9ca3af;
+}
+
+/* VIEW TOGGLE */
+.view-toggle {
+  background: #eef2ff;
+  padding: 4px;
+  border-radius: 10px;
+  display: flex;
+}
+
+.view-btn {
+  border: none;
+  background: transparent;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #4f46e5;
+}
+
+.view-btn.active {
+  background: white;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+/* TABLE */
+.card {
+  background: white;
+  border-radius: 16px;
+  padding: 8px;
+}
+
+.crm-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.crm-table th {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #6b7280;
+  padding: 14px;
+  text-align: left;
+}
+
+.crm-table td {
+  padding: 16px 14px;
+  border-top: 1px solid #f1f5f9;
+}
+
+/* AVATAR */
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #4f46e5;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.avatar.large {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  font-size: 22px;
+}
+
+.avatar.small {
+  width: 32px;
+  height: 32px;
+  font-size: 12px;
+}
+
+/* TEXT */
+.name {
+  font-weight: 500;
+}
+
+.sub {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* BADGES */
+.badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.badge.active {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge.lead {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.badge.inactive {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+/* ACTIONS */
+.actions {
+  text-align: right;
+}
+
+.icon {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.icon.danger {
+  color: #dc2626;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.grid-card {
+  background: white;
+  padding: 24px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+}
+
+.grid-top {
+  display: flex;
+  justify-content: space-between;
+}
+
+.more-btn {
+  background: transparent;
+  border: none;
+  color: #9ca3af;
+  font-size: 18px;
+}
+
+.grid-name {
+  margin-top: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.grid-company {
+  font-size: 13px;
+  color: #6b7280;
+  text-align: center;
+}
+
+.grid-status {
+  text-align: center;
+  margin: 14px 0;
+}
+
+.grid-card hr {
+  border: none;
+  border-top: 1px solid #f1f5f9;
+  margin: 16px 0;
+}
+
+.grid-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-row {
+  display: flex;
+  gap: 8px;
+  font-size: 13px;
+  color: #374151;
+}
+
+.contact-icon {
+  color: #6b7280;
+}
+
+.phone-cell {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}

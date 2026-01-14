@@ -1,0 +1,68 @@
+<div class="overlay">
+  <div class="modal">
+
+    <div class="modal-header">
+      <h2>Add New Customer</h2>
+      <button class="close" (click)="cancelCustomer()">✕</button>
+    </div>
+
+    <form (ngSubmit)="saveCustomer()">
+
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text"
+               placeholder="e.g. Jane Smith"
+               [(ngModel)]="customer.name"
+               name="name"
+               required />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Company</label>
+          <input type="text"
+                 placeholder="Company Name"
+                 [(ngModel)]="customer.company"
+                 name="company" />
+        </div>
+
+        <div class="form-group">
+          <label>Status</label>
+          <select [(ngModel)]="customer.status" name="status">
+            <option value="Lead">Lead</option>
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email"
+               placeholder="jane@company.com"
+               [(ngModel)]="customer.email"
+               name="email"
+               required />
+      </div>
+
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="text"
+               placeholder="+1 (555) 000-0000"
+               [(ngModel)]="customer.phone"
+               name="phone" />
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-cancel" (click)="cancelCustomer()">
+          Cancel
+        </button>
+        <button type="submit" class="btn-primary">
+          Create Customer
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+</div>
