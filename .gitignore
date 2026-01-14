@@ -1,3 +1,4 @@
+
 # Angular
 Crm-Ui/node_modules/
 Crm-Ui/dist/
@@ -16,3 +17,40 @@ appsettings.Development.json
 # OS
 Thumbs.db
 .DS_Store
+
+# Build results
+bin/
+obj/
+
+# Visual Studio files
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider / VS Code
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# NuGet
+*.nupkg
+packages/
+
+# Environment files
+appsettings.Development.json
+appsettings.Local.json
+
+# Publish output
+publish/
+
+# Test results
+TestResults/
+
