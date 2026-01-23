@@ -1,100 +1,122 @@
-/* PAGE WRAPPER */
-.edit-wrapper {
-  min-height: 100vh;
-  background: #f8fafc;
+/* Overlay */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.45);
+  backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  z-index: 999;
 }
 
-/* CARD */
-.edit-card {
+/* Modal */
+.modal {
+  width: 520px;
+  max-height: 85vh;
   background: #ffffff;
-  width: 100%;
-  max-width: 420px;
   border-radius: 16px;
-  padding: 28px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
 }
 
-/* TITLE */
-.edit-card h2 {
-  margin: 0;
-  font-size: 22px;
+/* Scrollable content */
+.modal-body {
+  padding: 26px;
+  max-height: 65vh;
+  overflow-y: auto;
+}
+
+/* Header */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 26px 0;
+}
+
+.modal-header h2 {
+  font-size: 18px;
   font-weight: 600;
-  color: #111827;
 }
 
-.subtitle {
-  margin-top: 6px;
-  margin-bottom: 24px;
+.close {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: #9ca3af;
+}
+
+/* Section */
+.section-title {
   font-size: 14px;
-  color: #6b7280;
+  font-weight: 700;
+  color: #4f46e5;
+  margin: 24px 0 14px;
 }
 
-/* FORM */
+/* Form */
 .form-group {
-  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
 }
 
 .form-group label {
-  display: block;
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
   margin-bottom: 6px;
   color: #374151;
 }
 
 .form-group input,
 .form-group select {
-  width: 100%;
-  padding: 10px 14px;
-  border-radius: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
   border: 1px solid #e5e7eb;
   font-size: 14px;
-  outline: none;
-  background: #ffffff;
 }
 
 .form-group input:focus,
 .form-group select:focus {
+  outline: none;
   border-color: #4f46e5;
-  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.15);
 }
 
-/* ACTION BUTTONS */
+/* Two column */
+.form-row {
+  display: flex;
+  gap: 14px;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+/* Actions */
 .actions {
   display: flex;
-  justify-content: flex-end;
-  gap: 12px;
-  margin-top: 28px;
+  gap: 14px;
+  margin-top: 26px;
 }
 
 .btn-primary {
+  flex: 1;
   background: #4f46e5;
-  color: #ffffff;
+  color: white;
   border: none;
-  padding: 10px 18px;
+  padding: 12px;
   border-radius: 12px;
-  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
 }
 
-.btn-primary:hover {
-  background: #4338ca;
-}
-
-.btn-secondary {
-  background: #e5e7eb;
-  color: #374151;
-  border: none;
-  padding: 10px 18px;
+.btn-cancel {
+  flex: 1;
+  background: white;
+  border: 1px solid #e5e7eb;
   border-radius: 12px;
-  font-size: 14px;
+  padding: 12px;
   cursor: pointer;
-}
-
-.btn-secondary:hover {
-  background: #d1d5db;
 }

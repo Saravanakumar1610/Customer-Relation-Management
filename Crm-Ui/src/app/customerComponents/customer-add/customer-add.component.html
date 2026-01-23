@@ -1,68 +1,206 @@
 <div class="overlay">
   <div class="modal">
 
+    <!-- Header -->
     <div class="modal-header">
-      <h2>Add New Customer</h2>
-      <button class="close" (click)="cancelCustomer()">✕</button>
+      <h2>Add Customer</h2>
+      <button class="close" routerLink="/customers">✕</button>
     </div>
 
-    <form (ngSubmit)="saveCustomer()">
+    <!-- Scrollable body -->
+    <div class="modal-body">
+
+      <!-- ================= BASIC INFORMATION ================= -->
+      <h3 class="section-title">Basic Information</h3>
 
       <div class="form-group">
-        <label>Full Name</label>
-        <input type="text"
-               placeholder="e.g. Jane Smith"
-               [(ngModel)]="customer.name"
-               name="name"
-               required />
+        <label>Customer Type</label>
+        <select [(ngModel)]="customer.customerType">
+          <option value="Individual">Individual</option>
+          <option value="Business">Business</option>
+        </select>
       </div>
 
       <div class="form-row">
         <div class="form-group">
-          <label>Company</label>
-          <input type="text"
-                 placeholder="Company Name"
-                 [(ngModel)]="customer.company"
-                 name="company" />
+          <label>First Name</label>
+          <input [(ngModel)]="customer.firstName">
         </div>
 
         <div class="form-group">
-          <label>Status</label>
-          <select [(ngModel)]="customer.status" name="status">
-            <option value="Lead">Lead</option>
-            <option value="Active">Active</option>
-            <option value="Inactive">Inactive</option>
-          </select>
+          <label>Last Name</label>
+          <input [(ngModel)]="customer.lastName">
         </div>
       </div>
 
       <div class="form-group">
-        <label>Email Address</label>
-        <input type="email"
-               placeholder="jane@company.com"
-               [(ngModel)]="customer.email"
-               name="email"
-               required />
+        <label>Company Name</label>
+        <input [(ngModel)]="customer.companyName">
       </div>
 
       <div class="form-group">
-        <label>Phone Number</label>
-        <input type="text"
-               placeholder="+1 (555) 000-0000"
-               [(ngModel)]="customer.phone"
-               name="phone" />
+        <label>Display Name</label>
+        <input [(ngModel)]="customer.displayName">
       </div>
 
-      <div class="actions">
-        <button type="button" class="btn-cancel" (click)="cancelCustomer()">
-          Cancel
-        </button>
-        <button type="submit" class="btn-primary">
-          Create Customer
-        </button>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Gender</label>
+          <select [(ngModel)]="customer.gender">
+            <option value="">Select</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Date of Birth</label>
+          <input type="date" [(ngModel)]="customer.dateOfBirth">
+        </div>
       </div>
 
-    </form>
+      <div class="form-group">
+        <label>Profile Image URL</label>
+        <input [(ngModel)]="customer.profileImage">
+      </div>
+
+      <div class="form-group">
+  <label>Status</label>
+  <select [(ngModel)]="customer.status">
+    <option value="">Select Status</option>
+    <option value="Lead">Lead</option>
+    <option value="Prospect">Prospect</option>
+    <option value="Customer">Customer</option>
+    <option value="Inactive">Inactive</option>
+  </select>
+</div>
+
+      <!-- ================= CONTACT INFORMATION ================= -->
+      <h3 class="section-title">Contact Information</h3>
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" [(ngModel)]="customer.email">
+      </div>
+
+      <div class="form-group">
+        <label>Alternate Email</label>
+        <input [(ngModel)]="customer.alternateEmail">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Mobile</label>
+          <input [(ngModel)]="customer.mobile">
+        </div>
+
+        <div class="form-group">
+          <label>Alternate Mobile</label>
+          <input [(ngModel)]="customer.alternateMobile">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>WhatsApp Number</label>
+          <input [(ngModel)]="customer.whatsappNumber">
+        </div>
+
+        <div class="form-group">
+          <label>Country Code</label>
+          <input [(ngModel)]="customer.phoneCountryCode">
+        </div>
+      </div>
+
+      <!-- ================= ADDRESS DETAILS ================= -->
+      <h3 class="section-title">Address Details</h3>
+
+      <div class="form-group">
+        <label>Address Line 1</label>
+        <input [(ngModel)]="customer.addressLine1">
+      </div>
+
+      <div class="form-group">
+        <label>Address Line 2</label>
+        <input [(ngModel)]="customer.addressLine2">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>City</label>
+          <input [(ngModel)]="customer.city">
+        </div>
+
+        <div class="form-group">
+          <label>State</label>
+          <input [(ngModel)]="customer.state">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Country</label>
+          <input [(ngModel)]="customer.country">
+        </div>
+
+        <div class="form-group">
+          <label>Pincode</label>
+          <input [(ngModel)]="customer.pincode">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Latitude</label>
+          <input type="number" step="0.000001" [(ngModel)]="customer.latitude">
+        </div>
+
+        <div class="form-group">
+          <label>Longitude</label>
+          <input type="number" step="0.000001" [(ngModel)]="customer.longitude">
+        </div>
+      </div>
+
+      <!-- ================= BUSINESS DETAILS ================= -->
+      <h3 class="section-title">Business / Company Details</h3>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>GST Number</label>
+          <input [(ngModel)]="customer.gstNumber">
+        </div>
+
+        <div class="form-group">
+          <label>PAN Number</label>
+          <input [(ngModel)]="customer.panNumber">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Industry</label>
+        <input [(ngModel)]="customer.industry">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Company Size</label>
+          <input [(ngModel)]="customer.companySize">
+        </div>
+
+        <div class="form-group">
+          <label>Website</label>
+          <input [(ngModel)]="customer.website">
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Actions -->
+    <div class="actions">
+      <button class="btn-cancel" routerLink="/customers">Cancel</button>
+      <button class="btn-primary" (click)="saveCustomer()">Save</button>
+    </div>
 
   </div>
 </div>

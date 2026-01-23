@@ -11,12 +11,16 @@
 }
 
 /* Modal card */
+/* Modal card */
 .modal {
   width: 440px;
+  max-height: 85vh;          /* ⭐ IMPORTANT */
   background: #ffffff;
   border-radius: 16px;
   padding: 26px;
   box-shadow: 0 40px 80px rgba(0, 0, 0, 0.35);
+
+  overflow-y: auto;          /* ⭐ ENABLE SCROLL */
 }
 
 /* Header */

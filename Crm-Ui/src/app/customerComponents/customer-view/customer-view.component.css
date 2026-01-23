@@ -1,0 +1,79 @@
+/* Overlay */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.45);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+/* Modal container (NO SCROLL HERE) */
+.modal {
+  width: 85%;
+  height: auto  ;
+  max-height: 85vh;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.35);
+  overflow: hidden;          /* ✅ CLIPS scrollbar perfectly */
+  margin: 0 20px;
+}
+
+/* Header stays fixed */
+.modal-header {
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ONLY BODY SCROLLS */
+.modal-body {
+  padding: 15px;             /* ✅ same padding as before */
+  max-height: calc(76vh - 80px);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* ---- rest unchanged ---- */
+
+.section-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #4f46e5;
+  margin: 24px 0 14px;
+}
+
+.view-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.view-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+.view-value {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  font-size: 14px;
+  color: #111827;
+}
+
+.form-row {
+  display: flex;
+  gap: 14px;
+}
+
+.form-row .view-group {
+  flex: 1;
+}

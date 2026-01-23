@@ -41,7 +41,7 @@
     <div class="toolbar">
       <div class="search-box">
         <span class="search-icon">🔍</span>
-        <input type="text" placeholder="Search by name, company or email..." />
+        <input type="text" placeholder="Search by name, email, mobile..." />
       </div>
 
       <div class="view-toggle">
@@ -54,31 +54,50 @@
       </div>
     </div>
 
-    <!-- LIST VIEW -->
+    <!-- ================= LIST VIEW ================= -->
     <div class="card" *ngIf="view === 'list'">
       <table class="crm-table">
         <thead>
           <tr>
             <th>Customer</th>
+            <th>Type</th>
             <th>Company</th>
-            <th>Status</th>
             <th>Contact</th>
+            <th>Location</th>
+            <th>Status</th>
             <th></th>
           </tr>
         </thead>
 
         <tbody>
           <tr *ngFor="let c of customers">
+            <!-- CUSTOMER -->
             <td class="customer-cell">
-              <div class="avatar">{{ c.name.charAt(0) }}</div>
+            <div class="avatar">
+                {{ c.displayName.charAt(0) }}
+              </div>
               <div>
-                <div class="name">{{ c.name }}</div>
+                <div class="name">{{ c.displayName }}</div>
                 <div class="sub">{{ c.email }}</div>
               </div>
             </td>
 
-            <td>{{ c.company }}</td>
+            <!-- TYPE -->
+            <td>{{ c.customerType }}</td>
 
+            <!-- COMPANY -->
+            <td>{{ c.companyName || '-' }}</td>
+
+            <!-- CONTACT -->
+            <td>
+              <div class="sub">📧 {{ c.email }}</div>
+              <div class="sub">📞 {{ c.mobile }}</div>
+            </td>
+
+            <!-- LOCATION -->
+            <td>{{ c.city }}, {{ c.country }}</td>
+
+            <!-- STATUS -->
             <td>
               <span class="badge"
                 [ngClass]="{
@@ -90,11 +109,9 @@
               </span>
             </td>
 
-            <td class="phone-cell">
-              <span class="phone-icon">📞</span>{{ c.phone }}
-            </td>
-
+            <!-- ACTIONS -->
             <td class="actions">
+               <button class="icon" (click)="viewCustomer(c.id!)">👁️</button>
               <button class="icon" (click)="editCustomer(c.id!)">✏️</button>
               <button class="icon danger" (click)="deleteCustomer(c.id!)">🗑️</button>
             </td>
@@ -103,21 +120,14 @@
       </table>
     </div>
 
-    <!-- GRID VIEW -->
+    <!-- ================= GRID VIEW ================= -->
     <div class="grid" *ngIf="view === 'grid'">
       <div class="grid-card" *ngFor="let c of customers">
 
         <div class="grid-top">
           <div class="avatar large">
-            {{ c.name.charAt(0) }}
+            {{ c.displayName.charAt(0) }}
           </div>
-          <button class="more-btn">⋮</button>
-        </div>
-
-        <div class="grid-name">{{ c.name }}</div>
-        <div class="grid-company">{{ c.company }}</div>
-
-        <div class="grid-status">
           <span class="badge"
             [ngClass]="{
               active: c.status === 'Active',
@@ -128,17 +138,20 @@
           </span>
         </div>
 
-        <hr />
+        <div class="grid-name">{{ c.displayName }}</div>
+        <div class="grid-company">{{ c.companyName }}</div>
 
         <div class="grid-contact">
-          <div class="contact-row">
-            <span class="contact-icon">✉</span>
-            {{ c.email }}
-          </div>
-          <div class="contact-row">
-            <span class="contact-icon">📞</span>
-            {{ c.phone }}
-          </div>
+          <div class="contact-row">📧 {{ c.email }}</div>
+          <div class="contact-row">📞 {{ c.mobile }}</div>
+          <div class="contact-row">📍 {{ c.city }}, {{ c.country }}</div>
+          <div class="contact-row">👤 {{ c.customerType }}</div>
+        </div>
+
+        <div class="grid-actions">
+           <button class="icon" (click)="viewCustomer(c.id!)">👁️</button>
+          <button class="icon" (click)="editCustomer(c.id!)">✏️</button>
+          <button class="icon danger" (click)="deleteCustomer(c.id!)">🗑️</button>
         </div>
 
       </div>

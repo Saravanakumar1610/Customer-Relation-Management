@@ -334,4 +334,50 @@
 .phone-icon {
   font-size: 14px;
   color: #6b7280;
+}/* ================= ACTION ICONS ================= */
+
+.icon {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* VIEW */
+.icon.view {
+  color: #111827;
+}
+.icon.view:hover {
+  background: #111827;
+  color: #ffffff;
+}
+
+/* EDIT */
+.icon.edit {
+  color: #1d4ed8;
+}
+.icon.edit:hover {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
+/* DELETE */
+.icon.danger {
+  color: #dc2626;
+}
+.icon.danger:hover {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.grid-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
 }

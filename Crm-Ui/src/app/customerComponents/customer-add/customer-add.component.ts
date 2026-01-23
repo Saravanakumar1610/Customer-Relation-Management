@@ -1,36 +1,37 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { CustomerService } from '../../core/customer-service';
+import { Customer } from '../../models/customer.model';
 
 @Component({
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule,RouterModule],
   templateUrl: './customer-add.component.html',
   styleUrls: ['./customer-add.component.css']
-
 })
 export class CustomerAddComponent {
 
-
-  customer = {
-    name: '',
-    company: '',
+  customer: Customer = {
+    customerType: 'Individual',
+    firstName: '',
+    lastName: '',
+    displayName: '',
     email: '',
-    phone: '',
-    status: ''
+    mobile: '',
+    status: 'Active'
   };
 
-  constructor(private service: CustomerService, private router: Router) {}
-saveCustomer() {
-  this.service.addCustomer(this.customer).subscribe({
-    next: () => this.router.navigate(['/customers']),
-    error: err => console.error(err)
-  });
-}
+  constructor(
+    private service: CustomerService,
+    private router: Router
+  ) {}
 
-  cancelCustomer() {
-    this.router.navigate(['/customers/add'])
+  saveCustomer() {
+    console.log(this.customer); 
+    this.service.addCustomer(this.customer).subscribe(() => {
+      this.router.navigate(['/customers']);
+    });
   }
 }

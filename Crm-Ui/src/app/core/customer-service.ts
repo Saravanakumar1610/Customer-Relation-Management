@@ -10,6 +10,7 @@ import { Customer } from '../models/customer.model';
 export class CustomerService {
 
   private apiUrl = `${environment.apiUrl}/customers`;
+  getCustomerById: any;
 
   constructor(private http: HttpClient) {}
 

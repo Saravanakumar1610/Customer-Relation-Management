@@ -45,4 +45,10 @@ export class CustomerListComponent implements OnInit {
   editCustomer(id: number) {
     this.router.navigate(['/customers/edit', id]);
   }
+
+viewCustomer(id: number) {
+  this.router.navigate(['/customers/view', id]);
+}
+
+
 }

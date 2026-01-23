@@ -1,0 +1,180 @@
+<div class="overlay">
+  <div class="modal">
+
+    <!-- Header -->
+    <div class="modal-header">
+      <h2>Customer Details</h2>
+      <button class="close" routerLink="/customers">✕</button>
+    </div>
+
+    <!-- Scrollable body -->
+    <div class="modal-body">
+
+      <!-- ================= BASIC INFORMATION ================= -->
+      <h3 class="section-title">Basic Information</h3>
+
+      <div class="view-group">
+        <label>Customer Type</label>
+        <div class="view-value">{{ customer.customerType }}</div>
+      </div>
+
+      <div class="form-row">
+        <div class="view-group">
+          <label>First Name</label>
+          <div class="view-value">{{ customer.firstName }}</div>
+        </div>
+
+        <div class="view-group">
+          <label>Last Name</label>
+          <div class="view-value">{{ customer.lastName }}</div>
+        </div>
+      </div>
+
+      <div class="view-group">
+        <label>Company Name</label>
+        <div class="view-value">{{ customer.companyName || '-' }}</div>
+      </div>
+
+      <div class="view-group">
+        <label>Display Name</label>
+        <div class="view-value">{{ customer.displayName }}</div>
+      </div>
+
+      <div class="form-row">
+        <div class="view-group">
+          <label>Gender</label>
+          <div class="view-value">{{ customer.gender || '-' }}</div>
+        </div>
+
+        <div class="view-group">
+          <label>Date of Birth</label>
+          <div class="view-value">{{ customer.dateOfBirth | date:'dd MMM yyyy' }}</div>
+        </div>
+      </div>
+
+      <div class="view-group">
+        <label>Status</label>
+        <div class="view-value">{{ customer.status }}</div>
+      </div>
+
+      <!-- ================= CONTACT INFORMATION ================= -->
+      <h3 class="section-title">Contact Information</h3>
+
+      <div class="view-group">
+        <label>Email</label>
+        <div class="view-value">{{ customer.email }}</div>
+      </div>
+
+      <div class="view-group">
+        <label>Alternate Email</label>
+        <div class="view-value">{{ customer.alternateEmail || '-' }}</div>
+      </div>
+
+      <div class="form-row">
+        <div class="view-group">
+          <label>Mobile</label>
+          <div class="view-value">{{ customer.mobile }}</div>
+        </div>
+
+        <div class="view-group">
+          <label>Alternate Mobile</label>
+          <div class="view-value">{{ customer.alternateMobile || '-' }}</div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="view-group">
+          <label>WhatsApp Number</label>
+          <div class="view-value">{{ customer.whatsappNumber || '-' }}</div>
+        </div>
+
+        <div class="view-group">
+          <label>Country Code</label>
+          <div class="view-value">{{ customer.phoneCountryCode || '-' }}</div>
+        </div>
+      </div>
+
+      <!-- ================= ADDRESS DETAILS ================= -->
+      <h3 class="section-title">Address Details</h3>
+
+      <div class="view-group">
+        <label>Address Line 1</label>
+        <div class="view-value">{{ customer.addressLine1 || '-' }}</div>
+      </div>
+
+      <div class="view-group">
+        <label>Address Line 2</label>
+        <div class="view-value">{{ customer.addressLine2 || '-' }}</div>
+      </div>
+
+      <div class="form-row">
+        <div class="view-group">
+          <label>City</label>
+          <div class="view-value">{{ customer.city || '-' }}</div>
+        </div>
+
+        <div class="view-group">
+          <label>State</label>
+          <div class="view-value">{{ customer.state || '-' }}</div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="view-group">
+          <label>Country</label>
+          <div class="view-value">{{ customer.country || '-' }}</div>
+        </div>
+
+        <div class="view-group">
+          <label>Pincode</label>
+          <div class="view-value">{{ customer.pincode || '-' }}</div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="view-group">
+          <label>Latitude</label>
+          <div class="view-value">{{ customer.latitude || '-' }}</div>
+        </div>
+
+        <div class="view-group">
+          <label>Longitude</label>
+          <div class="view-value">{{ customer.longitude || '-' }}</div>
+        </div>
+      </div>
+
+      <!-- ================= BUSINESS DETAILS ================= -->
+      <h3 class="section-title">Business / Company Details</h3>
+
+      <div class="form-row">
+        <div class="view-group">
+          <label>GST Number</label>
+          <div class="view-value">{{ customer.gstNumber || '-' }}</div>
+        </div>
+
+        <div class="view-group">
+          <label>PAN Number</label>
+          <div class="view-value">{{ customer.panNumber || '-' }}</div>
+        </div>
+      </div>
+
+      <div class="view-group">
+        <label>Industry</label>
+        <div class="view-value">{{ customer.industry || '-' }}</div>
+      </div>
+
+      <div class="form-row">
+        <div class="view-group">
+          <label>Company Size</label>
+          <div class="view-value">{{ customer.companySize || '-' }}</div>
+        </div>
+
+        <div class="view-group">
+          <label>Website</label>
+          <div class="view-value">{{ customer.website || '-' }}</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

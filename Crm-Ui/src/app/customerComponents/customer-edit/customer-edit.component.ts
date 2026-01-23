@@ -2,9 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-
-import { Customer } from '../../models/customer.model';
 import { CustomerService } from '../../core/customer-service';
+import { Customer } from '../../models/customer.model';
 
 @Component({
   standalone: true,
@@ -15,7 +14,7 @@ import { CustomerService } from '../../core/customer-service';
 export class CustomerEditComponent implements OnInit {
 
   id!: number;
-  customer!: Customer;
+  customer: Customer = {} as Customer;
 
   constructor(
     private route: ActivatedRoute,
@@ -30,11 +29,14 @@ export class CustomerEditComponent implements OnInit {
     });
   }
 
- updateCustomer() {
+  updateCustomer() {
     this.service.updateCustomer(this.id, this.customer).subscribe(() => {
       this.router.navigate(['/customers']);
     });
   }
+
+goBack() {
+  this.router.navigate(['/customers']);
 }
 
-
+}
